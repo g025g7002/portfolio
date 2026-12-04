@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- ═══════════════════════════════════════════════════════════
+     【填写】浏览器标签页标题 —— 改成你的名字
+     ═══════════════════════════════════════════════════════════ -->
+<title>YOUR NAME // ARCHIVE — RHINE LAB</title>
+
+<!-- MiSans(分包加载,只下载用到的字符;国内 jsdelivr 通常可直连)
+     若加载慢,直接删这 5 行,系统会回退到本地中文字体 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-regular/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-medium/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-semibold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-bold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-heavy/result.min.css" />
+<!-- 等宽字体:用于编号/数据标签 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="booting">
+
+<!-- ════════════════════════════════════════════════
+     接入画面(每次刷新播放一次,点击可跳过)
+     不需要可整体删除,并删掉 js/main.js 的 boot 模块
+     ════════════════════════════════════════════════ -->
+<div id="boot-screen" aria-hidden="true">
+  <div class="boot-frame">
+    <div class="boot-head">
+      <svg class="logo-mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+        <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M14 24h7l3-8 3 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 32v6" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <div class="boot-head-text">
+        <span class="boot-company">RHINE LAB LLC.</span>
+        <span class="boot-sub mono">ARCHIVE ACCESS TERMINAL</span>
+      </div>
+      <span class="boot-corner mono">v3.2.1</span>
+    </div>
+    <div class="boot-lines mono" id="boot-lines"></div>
+    <div class="boot-progress">
+      <div class="boot-progress-bar"><span id="boot-bar"></span></div>
+      <div class="boot-progress-num mono" id="boot-num">000%</div>
+    </div>
+    <div class="boot-foot mono">
+      <span class="blink" id="boot-status">STANDBY</span>
+      <span class="boot-skip">CLICK TO SKIP</span>
+    </div>
+    <i class="boot-scan" aria-hidden="true"></i>
+  </div>
+</div>
+
+<!-- ════════════════ 固定界面边框 ════════════════ -->
+<div class="frame" aria-hidden="true">
+  <i class="corner tl">+</i><i class="corner tr">+</i>
+  <i class="corner bl">+</i><i class="corner br">+</i>
+  <div class="edge left"><span class="vert mono">RESTRICTED AREA — AUTHORIZED PERSONNEL ONLY</span></div>
+  <div class="edge right"><span class="vert mono" id="hud-hex">4F 52 41 43 54 49 4F 4E</span></div>
+  <div class="frame-bottom mono">
+    <span id="hud-file">FILE NO. RL-0001 // COPY 01</span>
+    <span id="hud-sync">DATA SYNC 000%</span>
+  </div>
+</div>
+
+<!-- ════════════════ 顶部栏 ════════════════ -->
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg class="logo-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true">
+      <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M14 24h7l3-8 3 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 32v6" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span class="brand-text">RHINE LAB<em class="mono">// 档案阅览终端</em></span>
+  </a>
+  <nav class="nav">
+    <a href="#profile"><b class="mono">01</b>档案</a>
+    <a href="#projects"><b class="mono">02</b>项目</a>
+    <a href="#skills"><b class="mono">03</b>技能</a>
+    <a href="#contact"><b class="mono">04</b>联络</a>
+  </nav>
+  <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+8</span></div>
+</header>
+
+<main id="top">
+
+  <!-- ════════════════════════════════════════════════
+       首屏 —— 接入欢迎页 + 抽出的档案卡
+       ════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- 背景:档案阵列(JS 生成卡片并驱动传播波)+ 大字 + 准星(纯装饰) -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="arrayfield" id="arrayfield"><div class="array-plane" id="array-plane"></div></div>
+      <span class="hero-bg-word">RHINE</span>
+      <div class="hero-cross" id="hero-cross"><i></i><i></i></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+        <!-- 【填写】档案编号、密级标签 -->
+        <p class="hero-tag mono reveal">
+          <span class="tag-chip">PERSONNEL FILE</span>
+          <span class="mono-dim">NO. RL-0001 — CLEARANCE LV.3</span>
+        </p>
+
+        <!-- 【填写】你的名字:中文一行大标题,英文一行副标题(可删) -->
+        <h1 class="hero-name">
+          <span class="cn" id="hero-name-cn">占位姓名</span>
+          <span class="en reveal" data-d="2">YOUR NAME</span>
+        </h1>
+
+        <!-- 【填写】轮播头衔:js/main.js 顶部 ROLES 数组 -->
+        <p class="hero-role mono reveal" data-d="3">
+          <span class="role-prefix">//</span>
+          <span id="typed-role"></span><span class="caret"></span>
+        </p>
+
+        <!-- 【填写】三行关键信息 -->
+        <ul class="hero-meta mono reveal" data-d="4">
+          <li><b>LOC.</b>中国 · 上海</li>
+          <li><b>STAT.</b><span class="ok">ACTIVE — 接受合作邀约</span></li>
+          <li><b>NOTE</b>一句话介绍你自己,例如:喜欢把不可能变成原型的研究者。</li>
+        </ul>
+
+        <div class="hero-cta reveal" data-d="5">
+          <a class="btn" href="#projects">ACCESS FILES<span class="btn-arrow">→</span></a>
+          <a class="btn ghost" href="#contact">建立通讯</a>
+        </div>
+      </div>
+
+      <!-- ════ 抽出的档案卡(接入后从下方抽取升起,跟随鼠标轻微翻转) ════ -->
+      <div class="hero-right">
+        <div class="idcard" id="idcard">
+          <div class="idcard-inner">
+            <header class="idcard-head mono">
+              <span>RHINE LAB LLC.</span><span class="gold">FILE CARD</span>
+            </header>
+            <!-- 【填写】照片:把 .idcard-photo 里的占位内容换成
+                 <img src="assets/你的照片.jpg" alt="照片" /> -->
+            <div class="idcard-photo">
+              <div class="photo-empty mono"><span class="crosshair-plus">+</span><span>SUBJECT IMAGE</span></div>
+              <i class="scanbeam"></i>
+            </div>
+            <div class="idcard-body">
+              <div class="idcard-name">占位姓名</div>
+              <div class="idcard-sub mono">RESEARCHER — 占位头衔</div>
+            </div>
+            <footer class="idcard-foot mono">
+              <span class="barcode" aria-hidden="true"></span>
+              <span>RL-0001</span>
+            </footer>
+          </div>
+        </div>
+        <p class="idcard-note mono mono-dim">EXTRACTED — 档案已调出</p>
+      </div>
+    </div>
+
+    <div class="hero-scrollhint mono" aria-hidden="true">SCROLL ▼</div>
+
+    <!-- 底部数据流 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track mono">
+        <span>SOLVE INTELLIGENCE. THINK DIFFERENT. /// RHINE LAB LLC. /// LIFE SCIENCE &amp; ORIGINIUM RESEARCH /// ARCHIVE v3.2.1 /// </span>
+        <span>SOLVE INTELLIGENCE. THINK DIFFERENT. /// RHINE LAB LLC. /// LIFE SCIENCE &amp; ORIGINIUM RESEARCH /// ARCHIVE v3.2.1 /// </span>
+      </div>
+    </div>
+    <div class="tech-strip" aria-hidden="true"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       01 —— 人员档案 / ABOUT
+       ════════════════════════════════════════════════ -->
+  <section class="file" id="profile">
+    <header class="sec-head reveal">
+      <span class="sec-index mono">FILE—01</span>
+      <h2 class="sec-title"><span class="cn">人员档案</span><span class="en mono">PROFILE</span></h2>
+      <span class="sec-sign mono">RHINE LAB LLC.</span>
+    </header>
+
+    <div class="profile-grid">
+      <!-- 【填写】照片(第二处展示位,不需要可删整块 figure) -->
+      <figure class="portrait reveal">
+        <div class="portrait-frame">
+          <div class="portrait-empty mono">
+            <span class="crosshair-plus">+</span>
+            <span>SUBJECT IMAGE</span>
+            <span class="mono-dim">300 × 380</span>
+          </div>
+          <i class="scanbeam"></i>
+        </div>
+        <figcaption class="mono">IMG_CAPTURE — CLEARANCE LV.2<i class="rec-dot"></i>REC</figcaption>
+      </figure>
+
+      <div class="profile-data">
+        <!-- 【填写】档案数据行,行可增删 -->
+        <dl class="data-table mono reveal">
+          <div class="data-row"><dt>代号 CODE NAME</dt><dd>你的网名 / 代号</dd></div>
+          <div class="data-row"><dt>姓名 NAME</dt><dd>你的真名(可选)</dd></div>
+          <div class="data-row"><dt>职位 POSITION</dt><dd>例如:前端工程师 / 学生 / 独立开发者</dd></div>
+          <div class="data-row"><dt>专精 FIELD</dt><dd>例如:Web 前端 · 交互设计 · 可视化</dd></div>
+          <div class="data-row"><dt>基地 LOCATION</dt><dd>城市,国家</dd></div>
+          <div class="data-row"><dt>状态 STATUS</dt><dd class="ok">ACTIVE — 求职中 / 接单中 / 学习中</dd></div>
+        </dl>
+
+        <!-- 【填写】自我介绍,2~3 段 -->
+        <div class="bio reveal" data-d="1">
+          <p>这里是第一段自我介绍。可以写你的背景:你是谁、在做什么、为什么喜欢现在做的事。莱茵生命的风格适合冷静、克制、带点科研腔的文字。</p>
+          <p>这里是第二段。可以写你的方向和兴趣:关注什么领域、最近在研究什么、未来想做什么。保持简洁,两三段即可。</p>
+        </div>
+
+        <!-- 【填写】三个亮点数字(可改可删) -->
+        <ul class="stat-strip mono reveal" data-d="2">
+          <li><b>3+</b><span>年经验</span></li>
+          <li><b>12</b><span>项目</span></li>
+          <li><b>∞</b><span>好奇心</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       02 —— 研究项目 / PROJECTS
+       ════════════════════════════════════════════════ -->
+  <section class="file" id="projects">
+    <header class="sec-head reveal">
+      <span class="sec-index mono">FILE—02</span>
+      <h2 class="sec-title"><span class="cn">研究项目</span><span class="en mono">PROJECTS</span></h2>
+      <span class="sec-sign mono">RHINE LAB LLC.</span>
+    </header>
+
+    <div class="proj-grid">
+
+      <!-- 【填写】项目卡片 ×3(复制整张 card 可增加)
+           有截图就把 .proj-thumb 里的占位内容换成:
+           <img src="assets/项目截图.jpg" alt="项目名" /> -->
+      <article class="proj-card reveal">
+        <div class="proj-thumb">
+          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
+          <span class="proj-status ongoing mono">ONGOING</span>
+          <span class="proj-slot mono">CH-01</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-no mono">EXP-001</span>
+          <h3 class="proj-name">项目代号 Alpha</h3>
+          <p class="proj-desc">一两句话描述这个项目:解决了什么问题、你在其中负责什么、有什么亮点结果。</p>
+          <ul class="proj-tags mono"><li>Vue</li><li>TypeScript</li><li>WebGL</li></ul>
+          <div class="proj-foot mono">
+            <span class="mono-dim">2024.03 — NOW</span>
+            <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card reveal" data-d="1">
+        <div class="proj-thumb">
+          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
+          <span class="proj-status complete mono">COMPLETE</span>
+          <span class="proj-slot mono">CH-02</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-no mono">EXP-002</span>
+          <h3 class="proj-name">项目代号 Beta</h3>
+          <p class="proj-desc">一两句话描述这个项目。可以写技术挑战、数据成果,例如性能提升多少、用户量多少。</p>
+          <ul class="proj-tags mono"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
+          <div class="proj-foot mono">
+            <span class="mono-dim">2023.06 — 2024.01</span>
+            <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card reveal" data-d="2">
+        <div class="proj-thumb">
+          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
+          <span class="proj-status archived mono">ARCHIVED</span>
+          <span class="proj-slot mono">CH-03</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-no mono">EXP-003</span>
+          <h3 class="proj-name">项目代号 Gamma</h3>
+          <p class="proj-desc">一两句话描述这个项目。早期项目、实验性玩具、黑客松作品都可以放,突出你的探索欲。</p>
+          <ul class="proj-tags mono"><li>Unity</li><li>C#</li><li>Shader</li></ul>
+          <div class="proj-foot mono">
+            <span class="mono-dim">2022.09 — 2023.02</span>
+            <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       03 —— 能力评估 / SKILLS
+       ════════════════════════════════════════════════ -->
+  <section class="file" id="skills">
+    <header class="sec-head reveal">
+      <span class="sec-index mono">FILE—03</span>
+      <h2 class="sec-title"><span class="cn">能力评估</span><span class="en mono">SKILLS</span></h2>
+      <span class="sec-sign mono">RHINE LAB LLC.</span>
+    </header>
+
+    <div class="skill-grid">
+      <!-- 【填写】技能条:data-val 填 0-100,行可增删 -->
+      <ul class="skill-list reveal">
+        <li class="skill" data-val="90"><span class="skill-name">前端开发 <em class="mono">HTML / CSS / JS</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="80"><span class="skill-name">框架 <em class="mono">Vue / React</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="70"><span class="skill-name">后端 <em class="mono">Node / Python</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="65"><span class="skill-name">视觉设计 <em class="mono">Figma / Blender</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="75"><span class="skill-name">语言 <em class="mono">中文 / 英文 / 日文</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+      </ul>
+
+      <!-- 【填写】评估备注 -->
+      <aside class="skill-note reveal" data-d="1">
+        <h4 class="mono">评估备注 // EVALUATION NOTE</h4>
+        <p>这里写一段话补充说明:你的学习方式、解决问题的方法论,或者工作之外的兴趣(游戏、音乐、摄影……)。</p>
+        <p class="note-sign mono mono-dim">— 评估人:你自己 / DATE: 2025-01-01</p>
+        <div class="tech-strip small" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       04 —— 建立通讯 / CONTACT
+       ════════════════════════════════════════════════ -->
+  <section class="file" id="contact">
+    <header class="sec-head reveal">
+      <span class="sec-index mono">FILE—04</span>
+      <h2 class="sec-title"><span class="cn">建立通讯</span><span class="en mono">CONTACT</span></h2>
+      <span class="sec-sign mono">RHINE LAB LLC.</span>
+    </header>
+
+    <!-- 【填写】联系方式,行可增删 -->
+    <ul class="link-list">
+      <li class="reveal"><a class="link-row mono" href="mailto:your@email.com">
+        <span class="link-label">EMAIL</span><span class="link-value">your@email.com</span><span class="link-arrow">→</span>
+      </a></li>
+      <li class="reveal" data-d="1"><a class="link-row mono" href="https://github.com/yourname" target="_blank" rel="noopener">
+        <span class="link-label">GITHUB</span><span class="link-value">github.com/yourname</span><span class="link-arrow">→</span>
+      </a></li>
+      <li class="reveal" data-d="2"><a class="link-row mono" href="https://space.bilibili.com/000000" target="_blank" rel="noopener">
+        <span class="link-label">BILIBILI</span><span class="link-value">space.bilibili.com/000000</span><span class="link-arrow">→</span>
+      </a></li>
+      <li class="reveal" data-d="3"><a class="link-row mono" href="https://x.com/yourname" target="_blank" rel="noopener">
+        <span class="link-label">X / TWITTER</span><span class="link-value">@yourname</span><span class="link-arrow">→</span>
+      </a></li>
+    </ul>
+
+    <p class="contact-outro mono mono-dim reveal">// 通讯频段常开,通常 24 小时内响应。</p>
+  </section>
+
+</main>
+
+<footer class="footer mono">
+  <span class="footer-slogan">SOLVE INTELLIGENCE. THINK DIFFERENT.</span>
+  <span>© <span id="year">2025</span> YOUR NAME</span>
+  <span class="mono-dim">界面灵感:《明日方舟》特别映像「莱茵生命:访问」与 RhineLabUI(路北路陈,MIT)—— 同人风格致敬,与鹰角网络无关</span>
+  <span>TERMINAL SESSION END _</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -915,3 +915,8 @@ body.ready .idcard-note { opacity: 1; }
 .proj-more-plus { font-size: 34px; font-weight: 400; color: var(--gold-deep); line-height: 1; }
 .proj-more-label { font-size: 11px; letter-spacing: .22em; color: var(--ink-2); }
 .proj-more-sub { font-size: 12.5px; color: var(--muted); }
+
+/* works.html 別館 + SEE MORE リンクカード */
+.works-grid { max-width: 1180px; margin: 34px auto 80px; padding: 0 var(--pad); }
+a.proj-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
+a.proj-card.proj-more:hover .proj-more-label { color: var(--gold-deep); }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>企画書アーカイブ // WORKS — 王子揚</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-regular/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-medium/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-semibold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-bold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-heavy/result.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="frame" aria-hidden="true">
+  <i class="corner tl">+</i><i class="corner tr">+</i>
+  <i class="corner bl">+</i><i class="corner br">+</i>
+  <div class="edge left"><span class="vert mono">RESTRICTED AREA — AUTHORIZED PERSONNEL ONLY</span></div>
+  <div class="edge right"><span class="vert mono" id="hud-hex">57 4F 52 4B 53</span></div>
+  <div class="frame-bottom mono">
+    <span id="hud-file">FILE NO. WZ-W000 // WORKS ARCHIVE</span>
+    <span id="hud-sync">DATA SYNC 000%</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="logo-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true">
+      <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M14 24h7l3-8 3 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 32v6" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span class="brand-text">WZ ARCHIVE<em class="mono">// 閲覧端末</em></span>
+  </a>
+  <nav class="nav">
+    <a href="index.html#profile"><b class="mono">01</b>経歴</a>
+    <a href="index.html#projects" class="active"><b class="mono">02</b>企画</a>
+    <a href="games.html"><b class="mono">03</b>戦歴</a>
+    <a href="index.html#contact"><b class="mono">04</b>連絡</a>
+  </nav>
+  <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+9</span></div>
+</header>
+
+<main class="playlog">
+
+  <header class="playlog-head">
+    <span class="sec-index mono">FILE—02 // ANNEX</span>
+    <h1 class="playlog-title">企画書アーカイブ<span class="en mono">WORKS ARCHIVE</span></h1>
+    <p class="playlog-intro">制作したゲーム企画書の全件保管庫。各カードの「ACCESS FILE」から原文(PPTX)をダウンロードできる。</p>
+  </header>
+
+  <!-- 新しい企画書はこのグリッドの先頭にカードを追加していく -->
+  <div class="proj-grid works-grid">
+
+    <article class="proj-card reveal">
+      <div class="proj-thumb">
+        <img src="assets/proj-dice.jpg" alt="コード:ダイス イメージビジュアル" />
+        <span class="proj-status ongoing mono">ONGOING</span>
+        <span class="proj-slot mono">CH-01</span>
+      </div>
+      <div class="proj-body">
+        <span class="proj-no mono">FILE-001 — 2026.11</span>
+        <h3 class="proj-name">コード:ダイス</h3>
+        <p class="proj-desc">道も武器も敵の思考も、すべてを「六面」で書き換えるダイス構築ローグライクRPG。11種の展開図で危険マスを袋小路へ捨てる空間パズルと、敵の「行動予定ダイス」すらリロール・対面反転で書き換える100%確定バトル。2Dプロトタイプで遊びを実証済み。</p>
+        <ul class="proj-tags mono"><li>ローグライク</li><li>空間パズル</li><li>システム設計</li><li>プロトタイプ有</li></ul>
+        <div class="proj-foot mono">
+          <span class="mono-dim">1プレイ約20分 / PC・CS想定</span>
+          <a class="proj-link" href="downloads/code-dice-proposal.pptx" download>ACCESS FILE →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj-card reveal" data-d="1">
+      <div class="proj-thumb">
+        <img src="assets/proj-blackmineral.jpg" alt="BlackMineral 戦闘イメージ" />
+        <span class="proj-status complete mono">REVISED</span>
+        <span class="proj-slot mono">CH-02</span>
+      </div>
+      <div class="proj-body">
+        <span class="proj-no mono">FILE-002 — 2026.10</span>
+        <h3 class="proj-name">BlackMineral</h3>
+        <p class="proj-desc">ドリルで掘る。ソナーで狩る。16〜24人のPvPvEドリル車両サバイバル脱出アクション。アクティブ探知が自位置を晒す「諸刃の剣」、長引く戦闘を罰する盲獣ルール、タルコフ式プレイヤー間マーケットまで、経済と緊張感を一体で設計。</p>
+        <ul class="proj-tags mono"><li>PvPvE</li><li>脱出アクション</li><li>ソナー探知</li><li>経済設計</li></ul>
+        <div class="proj-foot mono">
+          <span class="mono-dim">1試合15〜20分 / PC・CS想定</span>
+          <a class="proj-link" href="downloads/blackmineral-proposal.pptx" download>ACCESS FILE →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj-card reveal" data-d="2">
+      <div class="proj-thumb">
+        <img src="assets/proj-mineterrain.jpg" alt="MineTerrain 掘削機シーカー" />
+        <span class="proj-status archived mono">v1.0</span>
+        <span class="proj-slot mono">CH-03</span>
+      </div>
+      <div class="proj-body">
+        <span class="proj-no mono">FILE-003 — 2026.11</span>
+        <h3 class="proj-name">MineTerrain</h3>
+        <p class="proj-desc">地形を自由に削って道を作る3D掘削アクション(TPS)。掘ること自体がリスクと隣り合わせの緊張感、深い階層ほど危険とリターンが増える階層攻略、ドリル・レーダー・アーマーの配装がそのまま攻略になるビルド設計。</p>
+        <ul class="proj-tags mono"><li>TPS</li><li>掘削アクション</li><li>リスク管理</li><li>ビルド設計</li></ul>
+        <div class="proj-foot mono">
+          <span class="mono-dim">1人プレイ / PC想定</span>
+          <a class="proj-link" href="downloads/mineterrain-proposal.pptx" download>ACCESS FILE →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+<footer class="footer mono">
+  <span class="footer-slogan">WORLD × CHARACTER × STORY.</span>
+  <span>© <span id="year">2025</span> WANG ZIYANG</span>
+  <span>TERMINAL SESSION END _</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

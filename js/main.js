@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   WZ ARCHIVE — PERSONNEL TERMINAL  交互脚本
+   PERSONAL ARCHIVE — PERSONNEL TERMINAL  交互脚本
    ══════════════════════════════════════════════════════════════ */
 
 /* ── 【填写】首屏轮播头衔,改这里 ─────────────────────────── */
@@ -11,7 +11,7 @@ const ROLES = [
 
 /* ── 【可改】接入流程文本,行可增删;cls 可选 l-ok / l-warn / l-dim / l-hi ── */
 const BOOT_LINES = [
-  { text: 'WZ ARCHIVE — PERSONNEL FILE TERMINAL',             cls: 'l-hi'   },
+  { text: 'PERSONAL ARCHIVE — PERSONNEL FILE TERMINAL',             cls: 'l-hi'   },
   { text: '> CONNECTING TO ARCHIVE NET ............ [    OK    ]', cls: ''       },
   { text: '> IDENTITY VERIFICATION .............. [    OK    ]', cls: ''       },
   { text: '> AUTHORIZATION SCAN ................. [ GRANTED  ]', cls: 'l-ok'   },

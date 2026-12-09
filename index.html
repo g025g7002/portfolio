@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ja">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- ═══════════════════════════════════════════════════════════
-     【填写】浏览器标签页标题 —— 改成你的名字
-     ═══════════════════════════════════════════════════════════ -->
 <title>王子揚 // ARCHIVE — RHINE LAB</title>
 
 <!-- MiSans(分包加载,只下载用到的字符;国内 jsdelivr 通常可直连)
-     若加载慢,直接删这 5 行,系统会回退到本地中文字体 -->
+     若加载慢,直接删这 5 行,系统会回退到本地字体 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-regular/result.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-medium/result.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-semibold/result.min.css" />
@@ -60,7 +57,7 @@
   <div class="edge left"><span class="vert mono">RESTRICTED AREA — AUTHORIZED PERSONNEL ONLY</span></div>
   <div class="edge right"><span class="vert mono" id="hud-hex">4F 52 41 43 54 49 4F 4E</span></div>
   <div class="frame-bottom mono">
-    <span id="hud-file">FILE NO. RL-0001 // COPY 01</span>
+    <span id="hud-file">FILE NO. WZ-0001 // COPY 01</span>
     <span id="hud-sync">DATA SYNC 000%</span>
   </div>
 </div>
@@ -73,15 +70,15 @@
       <path d="M14 24h7l3-8 3 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
       <path d="M24 32v6" stroke="currentColor" stroke-width="2"/>
     </svg>
-    <span class="brand-text">RHINE LAB<em class="mono">// 档案阅览终端</em></span>
+    <span class="brand-text">RHINE LAB<em class="mono">// アーカイブ閲覧端末</em></span>
   </a>
   <nav class="nav">
-    <a href="#profile"><b class="mono">01</b>档案</a>
-    <a href="#projects"><b class="mono">02</b>项目</a>
-    <a href="#skills"><b class="mono">03</b>技能</a>
-    <a href="#contact"><b class="mono">04</b>联络</a>
+    <a href="#profile"><b class="mono">01</b>経歴</a>
+    <a href="#projects"><b class="mono">02</b>企画</a>
+    <a href="#skills"><b class="mono">03</b>スキル</a>
+    <a href="#contact"><b class="mono">04</b>連絡</a>
   </nav>
-  <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+8</span></div>
+  <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+9</span></div>
 </header>
 
 <main id="top">
@@ -99,34 +96,32 @@
 
     <div class="hero-inner">
       <div class="hero-left">
-        <!-- 【填写】档案编号、密级标签 -->
         <p class="hero-tag mono reveal">
           <span class="tag-chip">PERSONNEL FILE</span>
-          <span class="mono-dim">NO. RL-0001 — CLEARANCE LV.3</span>
+          <span class="mono-dim">NO. WZ-0001 — CLEARANCE LV.3</span>
         </p>
 
-        <!-- 【填写】你的名字:中文一行大标题,英文一行副标题(可删) -->
         <h1 class="hero-name">
           <span class="cn" id="hero-name-cn">王子揚</span>
           <span class="en reveal" data-d="2">オウシヨウ</span>
         </h1>
 
-        <!-- 【填写】轮播头衔:js/main.js 顶部 ROLES 数组 -->
+        <!-- 轮播头衔:js/main.js 顶部 ROLES 数组 -->
         <p class="hero-role mono reveal" data-d="3">
           <span class="role-prefix">//</span>
           <span id="typed-role"></span><span class="caret"></span>
         </p>
 
-        <!-- 【填写】三行关键信息 -->
+        <!-- 【可改】三行关键信息 -->
         <ul class="hero-meta mono reveal" data-d="4">
           <li><b>LOC.</b>日本 · 東京都八王子市</li>
           <li><b>STAT.</b><span class="ok">ACTIVE — 在学中 / ゲームプランナー志望</span></li>
-          <li><b>NOTE</b>【填写】一句话介绍自己,例如:想做让玩家记住的游戏体验。</li>
+          <li><b>NOTE</b>世界観 × キャラクター × 物語で、プレイヤー自身の成長を描きたい。</li>
         </ul>
 
         <div class="hero-cta reveal" data-d="5">
           <a class="btn" href="#projects">ACCESS FILES<span class="btn-arrow">→</span></a>
-          <a class="btn ghost" href="#contact">建立通讯</a>
+          <a class="btn ghost" href="#contact">連絡する</a>
         </div>
       </div>
 
@@ -149,11 +144,11 @@
             </div>
             <footer class="idcard-foot mono">
               <span class="barcode" aria-hidden="true"></span>
-              <span>RL-0001</span>
+              <span>WZ-0001</span>
             </footer>
           </div>
         </div>
-        <p class="idcard-note mono mono-dim">EXTRACTED — 档案已调出</p>
+        <p class="idcard-note mono mono-dim">EXTRACTED — ファイルを取り出しました</p>
       </div>
     </div>
 
@@ -170,12 +165,12 @@
   </section>
 
   <!-- ════════════════════════════════════════════════
-       01 —— 人员档案 / ABOUT
+       01 —— プロフィール
        ════════════════════════════════════════════════ -->
   <section class="file" id="profile">
     <header class="sec-head reveal">
       <span class="sec-index mono">FILE—01</span>
-      <h2 class="sec-title"><span class="cn">人员档案</span><span class="en mono">PROFILE</span></h2>
+      <h2 class="sec-title"><span class="cn">プロフィール</span><span class="en mono">PROFILE</span></h2>
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
@@ -183,24 +178,25 @@
       <div class="profile-data">
         <!-- 档案数据行,行可增删 -->
         <dl class="data-table mono reveal">
-          <div class="data-row"><dt>姓名 NAME</dt><dd>王子揚(オウシヨウ)</dd></div>
+          <div class="data-row"><dt>氏名 NAME</dt><dd>王子揚(オウシヨウ)</dd></div>
           <div class="data-row"><dt>学校 SCHOOL</dt><dd>日本工学院八王子専門学校</dd></div>
           <div class="data-row"><dt>学科 COURSE</dt><dd>ゲームクリエイター科四年制 プランナーコース</dd></div>
-          <div class="data-row"><dt>志望 GOAL</dt><dd>ゲームプランナー</dd></div>
-          <div class="data-row"><dt>基地 LOCATION</dt><dd>東京都八王子市,日本</dd></div>
-          <div class="data-row"><dt>状态 STATUS</dt><dd class="ok">ACTIVE — 在学中</dd></div>
+          <div class="data-row"><dt>経歴 CAREER</dt><dd>ソフトウェア工学卒 / IT企業 実務約2年</dd></div>
+          <div class="data-row"><dt>在住 LOCATION</dt><dd>東京都八王子市,日本</dd></div>
+          <div class="data-row"><dt>状態 STATUS</dt><dd class="ok">ACTIVE — 在学中</dd></div>
         </dl>
 
-        <!-- 【填写】自我介绍,2~3 段 -->
+        <!-- 【填写】自我介绍正文:以下为初稿,按你的口味改 -->
         <div class="bio reveal" data-d="1">
-          <p>这里是第一段自我介绍。可以写你的背景:你是谁、在做什么、为什么喜欢现在做的事。莱茵生命的风格适合冷静、克制、带点科研腔的文字。</p>
-          <p>这里是第二段。可以写你的方向和兴趣:关注什么领域、最近在研究什么、未来想做什么。保持简洁,两三段即可。</p>
+          <p>大連交通大学でソフトウェア工学を専攻し、卒業後はIT企業で約2年、プログラミング・デバッグ・仕様書作成に従事。技術側の経験を武器に、「実現できる面白さ」を設計できるプランナーを目指して日本工学院に入学。</p>
+          <p>ゲームにとって大事なのは「物語」と「ユニーク性」だと考える。Dark Soulsシリーズに魅せられたのは、キャラクターではなく「自分自身が成長した」と感じる達成感。作りたいのは、世界観・キャラクター・物語が一体となり、自由度と達成感のあるゲーム。</p>
+          <p>趣味はTCG(遊戯王では大会入賞歴あり)と音楽。カードゲームのルール設計とメタ読みの面白さが、システム設計の原点になっている。「やってください」と言われれば、たぶんできるタイプ。</p>
         </div>
 
-        <!-- 【填写】三个亮点数字(可改可删) -->
+        <!-- 【可改】三个亮点数字 -->
         <ul class="stat-strip mono reveal" data-d="2">
-          <li><b>3+</b><span>年经验</span></li>
-          <li><b>12</b><span>项目</span></li>
+          <li><b>3</b><span>企画書</span></li>
+          <li><b>2yr</b><span>IT実務経験</span></li>
           <li><b>∞</b><span>好奇心</span></li>
         </ul>
       </div>
@@ -208,33 +204,33 @@
   </section>
 
   <!-- ════════════════════════════════════════════════
-       02 —— 研究项目 / PROJECTS
+       02 —— 企画書 / WORKS
        ════════════════════════════════════════════════ -->
   <section class="file" id="projects">
     <header class="sec-head reveal">
       <span class="sec-index mono">FILE—02</span>
-      <h2 class="sec-title"><span class="cn">研究项目</span><span class="en mono">PROJECTS</span></h2>
+      <h2 class="sec-title"><span class="cn">企画書</span><span class="en mono">WORKS</span></h2>
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
     <div class="proj-grid">
 
-      <!-- 【填写】项目卡片 ×3(复制整张 card 可增加)
-           有截图就把 .proj-thumb 里的占位内容换成:
-           <img src="assets/项目截图.jpg" alt="项目名" /> -->
+      <!-- 企画书卡片:有截图就把 .proj-thumb 里的占位内容换成
+           <img src="assets/截图.jpg" alt="项目名" />
+           ACCESS FILE 链接可指向公开的 PDF/仓库 -->
       <article class="proj-card reveal">
         <div class="proj-thumb">
-          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
+          <img src="assets/proj-dice.jpg" alt="コード:ダイス イメージビジュアル" />
           <span class="proj-status ongoing mono">ONGOING</span>
           <span class="proj-slot mono">CH-01</span>
         </div>
         <div class="proj-body">
-          <span class="proj-no mono">EXP-001</span>
-          <h3 class="proj-name">项目代号 Alpha</h3>
-          <p class="proj-desc">一两句话描述这个项目:解决了什么问题、你在其中负责什么、有什么亮点结果。</p>
-          <ul class="proj-tags mono"><li>Vue</li><li>TypeScript</li><li>WebGL</li></ul>
+          <span class="proj-no mono">FILE-001 — 2026.11</span>
+          <h3 class="proj-name">コード:ダイス</h3>
+          <p class="proj-desc">道も武器も敵の思考も、すべてを「六面」で書き換えるダイス構築ローグライクRPG。11種の展開図で危険マスを袋小路へ捨てる空間パズルと、敵の「行動予定ダイス」すらリロール・対面反転で書き換える100%確定バトル。2Dプロトタイプで遊びを実証済み。</p>
+          <ul class="proj-tags mono"><li>ローグライク</li><li>空間パズル</li><li>システム設計</li><li>プロトタイプ有</li></ul>
           <div class="proj-foot mono">
-            <span class="mono-dim">2024.03 — NOW</span>
+            <span class="mono-dim">1プレイ約20分 / PC・CS想定</span>
             <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
           </div>
         </div>
@@ -242,17 +238,17 @@
 
       <article class="proj-card reveal" data-d="1">
         <div class="proj-thumb">
-          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
-          <span class="proj-status complete mono">COMPLETE</span>
+          <img src="assets/proj-blackmineral.jpg" alt="BlackMineral 戦闘イメージ" />
+          <span class="proj-status complete mono">REVISED</span>
           <span class="proj-slot mono">CH-02</span>
         </div>
         <div class="proj-body">
-          <span class="proj-no mono">EXP-002</span>
-          <h3 class="proj-name">项目代号 Beta</h3>
-          <p class="proj-desc">一两句话描述这个项目。可以写技术挑战、数据成果,例如性能提升多少、用户量多少。</p>
-          <ul class="proj-tags mono"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
+          <span class="proj-no mono">FILE-002 — 2026.10</span>
+          <h3 class="proj-name">BlackMineral</h3>
+          <p class="proj-desc">ドリルで掘る。ソナーで狩る。16〜24人のPvPvEドリル車両サバイバル脱出アクション。アクティブ探知が自位置を晒す「諸刃の剣」、長引く戦闘を罰する盲獣ルール、タルコフ式プレイヤー間マーケットまで、経済と緊張感を一体で設計。</p>
+          <ul class="proj-tags mono"><li>PvPvE</li><li>脱出アクション</li><li>ソナー探知</li><li>経済設計</li></ul>
           <div class="proj-foot mono">
-            <span class="mono-dim">2023.06 — 2024.01</span>
+            <span class="mono-dim">1試合15〜20分 / PC・CS想定</span>
             <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
           </div>
         </div>
@@ -260,17 +256,17 @@
 
       <article class="proj-card reveal" data-d="2">
         <div class="proj-thumb">
-          <div class="thumb-empty mono"><span class="crosshair-plus">+</span>NO IMAGE</div>
-          <span class="proj-status archived mono">ARCHIVED</span>
+          <img src="assets/proj-mineterrain.jpg" alt="MineTerrain 掘削機シーカー" />
+          <span class="proj-status archived mono">v1.0</span>
           <span class="proj-slot mono">CH-03</span>
         </div>
         <div class="proj-body">
-          <span class="proj-no mono">EXP-003</span>
-          <h3 class="proj-name">项目代号 Gamma</h3>
-          <p class="proj-desc">一两句话描述这个项目。早期项目、实验性玩具、黑客松作品都可以放,突出你的探索欲。</p>
-          <ul class="proj-tags mono"><li>Unity</li><li>C#</li><li>Shader</li></ul>
+          <span class="proj-no mono">FILE-003 — 2026.11</span>
+          <h3 class="proj-name">MineTerrain</h3>
+          <p class="proj-desc">地形を自由に削って道を作る3D掘削アクション(TPS)。掘ること自体がリスクと隣り合わせの緊張感、深い階層ほど危険とリターンが増える階層攻略、ドリル・レーダー・アーマーの配装がそのまま攻略になるビルド設計。</p>
+          <ul class="proj-tags mono"><li>TPS</li><li>掘削アクション</li><li>リスク管理</li><li>ビルド設計</li></ul>
           <div class="proj-foot mono">
-            <span class="mono-dim">2022.09 — 2023.02</span>
+            <span class="mono-dim">1人プレイ / PC想定</span>
             <a class="proj-link" href="#" target="_blank" rel="noopener">ACCESS FILE →</a>
           </div>
         </div>
@@ -280,42 +276,43 @@
   </section>
 
   <!-- ════════════════════════════════════════════════
-       03 —— 能力评估 / SKILLS
+       03 —— スキル / SKILLS
        ════════════════════════════════════════════════ -->
   <section class="file" id="skills">
     <header class="sec-head reveal">
       <span class="sec-index mono">FILE—03</span>
-      <h2 class="sec-title"><span class="cn">能力评估</span><span class="en mono">SKILLS</span></h2>
+      <h2 class="sec-title"><span class="cn">能力評価</span><span class="en mono">SKILLS</span></h2>
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
     <div class="skill-grid">
-      <!-- 【填写】技能条:data-val 填 0-100,行可增删 -->
+      <!-- 【填写】技能条:data-val 填 0-100,行可增删。以下为按经历的初稿 -->
       <ul class="skill-list reveal">
-        <li class="skill" data-val="90"><span class="skill-name">前端开发 <em class="mono">HTML / CSS / JS</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="80"><span class="skill-name">框架 <em class="mono">Vue / React</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="70"><span class="skill-name">后端 <em class="mono">Node / Python</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="65"><span class="skill-name">视觉设计 <em class="mono">Figma / Blender</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="75"><span class="skill-name">语言 <em class="mono">中文 / 英文 / 日文</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="90"><span class="skill-name">企画書・仕様書作成 <em class="mono">PROPOSAL / SPEC DESIGN</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="85"><span class="skill-name">システム設計 <em class="mono">GAME SYSTEM DESIGN</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="70"><span class="skill-name">プロトタイプ制作 <em class="mono">PROTOTYPE / 2D検証</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="75"><span class="skill-name">プログラミング <em class="mono">ソフトウェア工学 / 実務2年</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
+        <li class="skill" data-val="80"><span class="skill-name">語学 <em class="mono">中国語(N) / 日本語 / 英語</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
       </ul>
 
-      <!-- 【填写】评估备注 -->
+      <!-- 【填写】评估备注:以下用了你自我介绍里的素材,按口味改 -->
       <aside class="skill-note reveal" data-d="1">
-        <h4 class="mono">评估备注 // EVALUATION NOTE</h4>
-        <p>这里写一段话补充说明:你的学习方式、解决问题的方法论,或者工作之外的兴趣(游戏、音乐、摄影……)。</p>
-        <p class="note-sign mono mono-dim">— 评估人:你自己 / DATE: 2025-01-01</p>
+        <h4 class="mono">評価メモ // EVALUATION NOTE</h4>
+        <p>TCGのガチプレイヤー経験があり、ルール設計とメタ分析を「面白がる」タイプ。遊戯王では好きなテーマで勝つことを追求していた時期も。設計の判断力は、この執着から来ているように見える。</p>
+        <p>「商業ゲームにとって大事なのはキャラクター設定とユーザー粘度」——本人談。世界観とシステムの両方を語れるのは強み。</p>
+        <p class="note-sign mono mono-dim">— 評価者:本人 / DATE: 2026-12-09</p>
         <div class="tech-strip small" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
 
   <!-- ════════════════════════════════════════════════
-       04 —— 建立通讯 / CONTACT
+       04 —— 連絡 / CONTACT
        ════════════════════════════════════════════════ -->
   <section class="file" id="contact">
     <header class="sec-head reveal">
       <span class="sec-index mono">FILE—04</span>
-      <h2 class="sec-title"><span class="cn">建立通讯</span><span class="en mono">CONTACT</span></h2>
+      <h2 class="sec-title"><span class="cn">連絡</span><span class="en mono">CONTACT</span></h2>
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
@@ -329,7 +326,7 @@
       </a></li>
     </ul>
 
-    <p class="contact-outro mono mono-dim reveal">// 通讯频段常开,通常 24 小时内响应。</p>
+    <p class="contact-outro mono mono-dim reveal">// お気軽にメールでどうぞ。24時間以内に返信します。</p>
   </section>
 
 </main>
@@ -337,7 +334,7 @@
 <footer class="footer mono">
   <span class="footer-slogan">SOLVE INTELLIGENCE. THINK DIFFERENT.</span>
   <span>© <span id="year">2025</span> WANG ZIYANG</span>
-  <span class="mono-dim">界面灵感:《明日方舟》特别映像「莱茵生命:访问」与 RhineLabUI(路北路陈,MIT)—— 同人风格致敬,与鹰角网络无关</span>
+  <span class="mono-dim">インターフェースは『アークナイツ』特別映像「ライン生命:アクセス」と RhineLabUI(路北路陳, MIT)へのオマージュです。Hypergryph とは関係ありません</span>
   <span>TERMINAL SESSION END _</span>
 </footer>
 

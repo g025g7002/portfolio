@@ -929,3 +929,7 @@ a.proj-card.proj-more:hover .proj-more-label { color: var(--gold-deep); }
 }
 .sec-more:hover { border-color: var(--gold-deep); }
 @media (max-width: 640px) { .sec-sign { display: none; } }
+
+/* 和文組版:断行ルール厳格化 + 複合語の分割防止 */
+p, .proj-desc, .pl-comment, .subhero-desc { line-break: strict; text-wrap: pretty; }
+.keep { display: inline-block; }

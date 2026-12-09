@@ -1,46 +1,39 @@
-# RHINE LAB — 个人作品集模板
+# WZ ARCHIVE — 王子扬个人作品集
 
-《明日方舟》特别映像「莱茵生命:访问」档案阅览界面风格的个人主页:
-暖灰白底 · 墨色文字 · 杏金选中信号 · 流动记录带 · 抽卡式档案。
+档案阅览终端风格的个人主页:暖灰白底 · 墨色文字 · 杏金选中信号 · 流动记录带 · 抽卡式档案。
 
-纯 HTML/CSS/JS,无需构建工具,双击 `index.html` 或部署到任意静态托管即可。
+纯 HTML/CSS/JS,无需构建工具,部署在 GitHub Pages:
+**https://g025g7002.github.io/portfolio/**
 
 ```
 portfollo/
-├── index.html      ← 所有文案内容都在这里改
-├── css/style.css   ← 配色、字体、动效
-├── js/main.js      ← 接入动画、轮播头衔、卡片翻转等交互
-└── assets/         ← 放你的照片和项目截图(自建)
+├── index.html      ← 主页:経歴 / 企画書 / 戦歴入口 / 連絡
+├── games.html      ← ゲーム戦歴アーカイブ(40 作·筛选)
+├── css/style.css   ← 配色、字体、动效(含 playlog 样式)
+├── js/main.js      ← 接入动画、轮播头衔、阵列传播波等交互
+├── js/playlog.js   ← games.html 筛选逻辑
+├── assets/         ← 项目缩略图 + games/ 游戏封面
+└── deploy.ps1      ← 一键提交并推送部署
 ```
 
-## 快速开始
+## 日常更新
 
-1. **改名字**:全局搜索 `占位姓名`、`YOUR NAME` 替换。
-2. **填内容**:`index.html` 里所有需要填写的地方都有 `【填写】` 注释。
-3. **轮播头衔**:在 `js/main.js` 顶部的 `ROLES` 数组里改。
-4. **换照片/截图**:把图片放进 `assets/`,按 HTML 注释里的示例替换占位框。
-   首屏档案卡和「人员档案」各有一处照片位。
-
-## 需要填的地方一览
-
-| 位置 | 内容 |
+| 要改什么 | 在哪里 |
 |---|---|
-| `<title>` | 标签页标题 |
-| 首屏 | 姓名、头衔轮播、位置/状态/一句话简介、档案卡照片 |
-| FILE—01 | 照片、档案数据行、自我介绍、亮点数字 |
-| FILE—02 | 项目卡片(名称/描述/标签/链接/时间) |
-| FILE—03 | 技能条(`data-val` 填 0–100)、评估备注 |
-| FILE—04 | 邮箱、GitHub、B站等联系方式 |
-| Footer | 版权署名 |
+| 轮播头衔 | `js/main.js` 顶部 `ROLES` 数组 |
+| 接入流程文本 | `js/main.js` 顶部 `BOOT_LINES` |
+| 企画书卡片 | `index.html` 的 `#projects` 内复制 `<article class="proj-card">` 增删 |
+| 战历条目 | `games.html` 按年份分组,复制 `<article class="pl-row">` 增删;`data-stat` 填 plat/clear/unclear/live,挚爱加 `fav` 类 + `data-fav="1"` 和 `<span class="pl-fav-mark">` |
+| 游戏封面 | 放 `assets/games/`,Steam 封面图地址为 `https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/header.jpg` |
+| 主色 | `css/style.css` 顶部 `--gold` / `--paper` / `--ink` |
 
-## 自定义
+## 部署
 
-- **换主色**:`css/style.css` 顶部 `--gold`(杏金强调色)、`--paper`(纸面底色)、`--ink`(墨色)。
-- **关掉接入动画**:删掉 `#boot-screen` 整个 div 和 `js/main.js` 的第 1 段(第 0 段守卫会照常放行页面)。
-- **档案阵列/传播波**:参数在 `js/main.js` 第 8 节(列数、行数、波周期、波幅);
-  不需要就删掉 `.hero-bg` 里的 `#arrayfield` 和第 8 节代码。
-- **增减区块**:导航 `<nav>` 和对应 `<section>` 一起增删即可。
-- **档案卡翻转幅度**:`js/main.js` 第 7 节里的 `14` / `10` 两个系数。
+```
+.\deploy.ps1        # 一键:add + commit + push
+```
+
+或手动 `git add -A; git commit -m "..."; git push`,GitHub Pages 约 1 分钟后更新。
 
 ## 隐私提醒
 
@@ -52,18 +45,6 @@ GitHub Pages 完全公开、无访问控制,且公开仓库的 git 历史会永�
 
 ## 字体
 
-界面字体为 **MiSans**(小米开源字体,可商用),经 jsdelivr CDN 按字符集
-分包加载,只下载页面用到的字。若加载异常,删掉 `index.html` 顶部
-5 行 `misans-webfont` 的 `<link>` 即可,自动回退系统字体。
+界面字体为 **MiSans**(小米开源字体,可商用),经 jsdelivr CDN 按字符集分包加载。数据/编号标签用 IBM Plex Mono(Google Fonts)。
 
-数据/编号标签用 IBM Plex Mono(Google Fonts)。
-
-## 部署
-
-- **GitHub Pages**:推到仓库 → Settings → Pages → 选分支即可。
-- **Vercel / Netlify**:直接拖这个文件夹进去,零配置。
-
----
-
-*界面灵感:《明日方舟》「莱茵生命:访问」PV 与 [RhineLabUI](https://github.com/LBEILC/RhineLabUI)(路北路陈,MIT)。*
-*本模板为同人风格致敬,与鹰角网络无关。*
+游戏封面图来自各 Steam 商店页,权利归各发行商所有。

@@ -6,7 +6,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      【填写】浏览器标签页标题 —— 改成你的名字
      ═══════════════════════════════════════════════════════════ -->
-<title>YOUR NAME // ARCHIVE — RHINE LAB</title>
+<title>王子揚 // ARCHIVE — RHINE LAB</title>
 
 <!-- MiSans(分包加载,只下载用到的字符;国内 jsdelivr 通常可直连)
      若加载慢,直接删这 5 行,系统会回退到本地中文字体 -->
@@ -107,8 +107,8 @@
 
         <!-- 【填写】你的名字:中文一行大标题,英文一行副标题(可删) -->
         <h1 class="hero-name">
-          <span class="cn" id="hero-name-cn">占位姓名</span>
-          <span class="en reveal" data-d="2">YOUR NAME</span>
+          <span class="cn" id="hero-name-cn">王子揚</span>
+          <span class="en reveal" data-d="2">オウシヨウ</span>
         </h1>
 
         <!-- 【填写】轮播头衔:js/main.js 顶部 ROLES 数组 -->
@@ -119,9 +119,9 @@
 
         <!-- 【填写】三行关键信息 -->
         <ul class="hero-meta mono reveal" data-d="4">
-          <li><b>LOC.</b>中国 · 上海</li>
-          <li><b>STAT.</b><span class="ok">ACTIVE — 接受合作邀约</span></li>
-          <li><b>NOTE</b>一句话介绍你自己,例如:喜欢把不可能变成原型的研究者。</li>
+          <li><b>LOC.</b>日本 · 東京都八王子市</li>
+          <li><b>STAT.</b><span class="ok">ACTIVE — 在学中 / ゲームプランナー志望</span></li>
+          <li><b>NOTE</b>【填写】一句话介绍自己,例如:想做让玩家记住的游戏体验。</li>
         </ul>
 
         <div class="hero-cta reveal" data-d="5">
@@ -137,15 +137,15 @@
             <header class="idcard-head mono">
               <span>RHINE LAB LLC.</span><span class="gold">FILE CARD</span>
             </header>
-            <!-- 【填写】照片:把 .idcard-photo 里的占位内容换成
-                 <img src="assets/你的照片.jpg" alt="照片" /> -->
+            <!-- 不放照片:以姓名首字作徽记。想放照片就换成
+                 <img src="assets/你的照片.jpg" alt="照片" /> 并删掉 .photo-empty -->
             <div class="idcard-photo">
-              <div class="photo-empty mono"><span class="crosshair-plus">+</span><span>SUBJECT IMAGE</span></div>
+              <div class="photo-empty"><span class="mono-emblem">王</span></div>
               <i class="scanbeam"></i>
             </div>
             <div class="idcard-body">
-              <div class="idcard-name">占位姓名</div>
-              <div class="idcard-sub mono">RESEARCHER — 占位头衔</div>
+              <div class="idcard-name">王子揚</div>
+              <div class="idcard-sub mono">PLANNER / GAME CREATOR DEPT.</div>
             </div>
             <footer class="idcard-foot mono">
               <span class="barcode" aria-hidden="true"></span>
@@ -179,29 +179,16 @@
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
-    <div class="profile-grid">
-      <!-- 【填写】照片(第二处展示位,不需要可删整块 figure) -->
-      <figure class="portrait reveal">
-        <div class="portrait-frame">
-          <div class="portrait-empty mono">
-            <span class="crosshair-plus">+</span>
-            <span>SUBJECT IMAGE</span>
-            <span class="mono-dim">300 × 380</span>
-          </div>
-          <i class="scanbeam"></i>
-        </div>
-        <figcaption class="mono">IMG_CAPTURE — CLEARANCE LV.2<i class="rec-dot"></i>REC</figcaption>
-      </figure>
-
+    <div class="profile-grid no-photo">
       <div class="profile-data">
-        <!-- 【填写】档案数据行,行可增删 -->
+        <!-- 档案数据行,行可增删 -->
         <dl class="data-table mono reveal">
-          <div class="data-row"><dt>代号 CODE NAME</dt><dd>你的网名 / 代号</dd></div>
-          <div class="data-row"><dt>姓名 NAME</dt><dd>你的真名(可选)</dd></div>
-          <div class="data-row"><dt>职位 POSITION</dt><dd>例如:前端工程师 / 学生 / 独立开发者</dd></div>
-          <div class="data-row"><dt>专精 FIELD</dt><dd>例如:Web 前端 · 交互设计 · 可视化</dd></div>
-          <div class="data-row"><dt>基地 LOCATION</dt><dd>城市,国家</dd></div>
-          <div class="data-row"><dt>状态 STATUS</dt><dd class="ok">ACTIVE — 求职中 / 接单中 / 学习中</dd></div>
+          <div class="data-row"><dt>姓名 NAME</dt><dd>王子揚(オウシヨウ)</dd></div>
+          <div class="data-row"><dt>学校 SCHOOL</dt><dd>日本工学院八王子専門学校</dd></div>
+          <div class="data-row"><dt>学科 COURSE</dt><dd>ゲームクリエイター科四年制 プランナーコース</dd></div>
+          <div class="data-row"><dt>志望 GOAL</dt><dd>ゲームプランナー</dd></div>
+          <div class="data-row"><dt>基地 LOCATION</dt><dd>東京都八王子市,日本</dd></div>
+          <div class="data-row"><dt>状态 STATUS</dt><dd class="ok">ACTIVE — 在学中</dd></div>
         </dl>
 
         <!-- 【填写】自我介绍,2~3 段 -->
@@ -332,19 +319,13 @@
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
-    <!-- 【填写】联系方式,行可增删 -->
+    <!-- 联系方式,行可增删。注意:不建议放电话和详细住址(见 README) -->
     <ul class="link-list">
-      <li class="reveal"><a class="link-row mono" href="mailto:your@email.com">
-        <span class="link-label">EMAIL</span><span class="link-value">your@email.com</span><span class="link-arrow">→</span>
+      <li class="reveal"><a class="link-row mono" href="mailto:g025g7002@g.neec.ac.jp">
+        <span class="link-label">EMAIL</span><span class="link-value">g025g7002@g.neec.ac.jp</span><span class="link-arrow">→</span>
       </a></li>
-      <li class="reveal" data-d="1"><a class="link-row mono" href="https://github.com/yourname" target="_blank" rel="noopener">
-        <span class="link-label">GITHUB</span><span class="link-value">github.com/yourname</span><span class="link-arrow">→</span>
-      </a></li>
-      <li class="reveal" data-d="2"><a class="link-row mono" href="https://space.bilibili.com/000000" target="_blank" rel="noopener">
-        <span class="link-label">BILIBILI</span><span class="link-value">space.bilibili.com/000000</span><span class="link-arrow">→</span>
-      </a></li>
-      <li class="reveal" data-d="3"><a class="link-row mono" href="https://x.com/yourname" target="_blank" rel="noopener">
-        <span class="link-label">X / TWITTER</span><span class="link-value">@yourname</span><span class="link-arrow">→</span>
+      <li class="reveal" data-d="1"><a class="link-row mono" href="https://github.com/g025g7002" target="_blank" rel="noopener">
+        <span class="link-label">GITHUB</span><span class="link-value">github.com/g025g7002</span><span class="link-arrow">→</span>
       </a></li>
     </ul>
 
@@ -355,7 +336,7 @@
 
 <footer class="footer mono">
   <span class="footer-slogan">SOLVE INTELLIGENCE. THINK DIFFERENT.</span>
-  <span>© <span id="year">2025</span> YOUR NAME</span>
+  <span>© <span id="year">2025</span> WANG ZIYANG</span>
   <span class="mono-dim">界面灵感:《明日方舟》特别映像「莱茵生命:访问」与 RhineLabUI(路北路陈,MIT)—— 同人风格致敬,与鹰角网络无关</span>
   <span>TERMINAL SESSION END _</span>
 </footer>

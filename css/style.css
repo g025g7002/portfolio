@@ -370,6 +370,11 @@ body.ready .idcard-note { opacity: 1; }
   font-size: 9.5px; letter-spacing: .26em; color: var(--muted);
   background: repeating-linear-gradient(45deg, transparent 0 9px, rgba(27,25,19,.035) 9px 10px);
 }
+/* 无照片时的姓名徽记 */
+.mono-emblem {
+  font-family: var(--f-hv); font-size: 110px; line-height: 1;
+  color: rgba(27,25,19,.16); user-select: none;
+}
 .scanbeam { /* 保密等级扫描线 */
   position: absolute; left: 0; right: 0; height: 26%;
   background: linear-gradient(180deg, transparent, rgba(214,143,43,.16), transparent);
@@ -433,6 +438,7 @@ body.ready .idcard-note { opacity: 1; }
    01 人员档案
    ════════════════════════════════════════ */
 .profile-grid { display: grid; grid-template-columns: 330px 1fr; gap: 48px; align-items: start; }
+.profile-grid.no-photo { grid-template-columns: 1fr; max-width: 780px; }
 
 .portrait-frame {
   position: relative; aspect-ratio: 300/380;

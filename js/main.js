@@ -4,9 +4,9 @@
 
 /* ── 【填写】首屏轮播头衔,改这里 ─────────────────────────── */
 const ROLES = [
-  'RESEARCHER / 前端工程师',
-  'DEVELOPER / 独立开发者',
-  'DESIGNER / 交互设计爱好者',
+  'GAME PLANNER / ゲームプランナー志望',
+  'PLANNING / 企画・仕様設計',
+  'STUDENT / 日本工学院八王子専門学校',
 ];
 
 /* ── 【可改】接入流程文本,行可增删;cls 可选 l-ok / l-warn / l-dim / l-hi ── */

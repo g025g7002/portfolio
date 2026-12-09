@@ -75,7 +75,7 @@
   <nav class="nav">
     <a href="#profile"><b class="mono">01</b>経歴</a>
     <a href="#projects"><b class="mono">02</b>企画</a>
-    <a href="#skills"><b class="mono">03</b>スキル</a>
+    <a href="#playlog"><b class="mono">03</b>戦歴</a>
     <a href="#contact"><b class="mono">04</b>連絡</a>
   </nav>
   <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+9</span></div>
@@ -276,33 +276,53 @@
   </section>
 
   <!-- ════════════════════════════════════════════════
-       03 —— スキル / SKILLS
+       03 —— ゲーム戦歴 / PLAYLOG(全件は別館 games.html)
        ════════════════════════════════════════════════ -->
-  <section class="file" id="skills">
+  <section class="file" id="playlog">
     <header class="sec-head reveal">
       <span class="sec-index mono">FILE—03</span>
-      <h2 class="sec-title"><span class="cn">能力評価</span><span class="en mono">SKILLS</span></h2>
+      <h2 class="sec-title"><span class="cn">ゲーム戦歴</span><span class="en mono">PLAYLOG</span></h2>
       <span class="sec-sign mono">RHINE LAB LLC.</span>
     </header>
 
-    <div class="skill-grid">
-      <!-- 【填写】技能条:data-val 填 0-100,行可增删。以下为按经历的初稿 -->
-      <ul class="skill-list reveal">
-        <li class="skill" data-val="90"><span class="skill-name">企画書・仕様書作成 <em class="mono">PROPOSAL / SPEC DESIGN</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="85"><span class="skill-name">システム設計 <em class="mono">GAME SYSTEM DESIGN</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="70"><span class="skill-name">プロトタイプ制作 <em class="mono">PROTOTYPE / 2D検証</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="75"><span class="skill-name">プログラミング <em class="mono">ソフトウェア工学 / 実務2年</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-        <li class="skill" data-val="80"><span class="skill-name">語学 <em class="mono">中国語(N) / 日本語 / 英語</em></span><span class="skill-bar"><i></i></span><b class="skill-pct mono">0%</b></li>
-      </ul>
+    <ul class="stat-strip mono reveal">
+      <li><b>40</b><span>記録タイトル</span></li>
+      <li><b>10,000H+</b><span>累計プレイ時間(概算)</span></li>
+      <li><b>5</b><span>プラチナトロフィー</span></li>
+    </ul>
 
-      <!-- 【填写】评估备注:以下用了你自我介绍里的素材,按口味改 -->
-      <aside class="skill-note reveal" data-d="1">
-        <h4 class="mono">評価メモ // EVALUATION NOTE</h4>
-        <p>TCGのガチプレイヤー経験があり、ルール設計とメタ分析を「面白がる」タイプ。遊戯王では好きなテーマで勝つことを追求していた時期も。設計の判断力は、この執着から来ているように見える。</p>
-        <p>「商業ゲームにとって大事なのはキャラクター設定とユーザー粘度」——本人談。世界観とシステムの両方を語れるのは強み。</p>
-        <p class="note-sign mono mono-dim">— 評価者:本人 / DATE: 2026-12-09</p>
-        <div class="tech-strip small" aria-hidden="true"></div>
-      </aside>
+    <p class="playlog-intro reveal" data-d="1">世界観と物語を重視しつつ、ローグライク・戦略シミュレーション・アクションまで幅広く深くプレイ。全件の短評付き記録は別館アーカイブにて公開。</p>
+
+    <!-- 特に思い入れの強い3本(全件は games.html) -->
+    <div class="fav-strip">
+      <article class="fav-card reveal" data-d="1">
+        <div class="fav-thumb"><img src="assets/games/sekiro.jpg" alt="Sekiro" loading="lazy" /></div>
+        <div class="fav-body">
+          <span class="fav-tag mono">FAVORITE — プラチナ / 170H</span>
+          <h3 class="fav-name">Sekiro: Shadows Die Twice</h3>
+          <p class="fav-comment">問答無用。刀が斬り合う、最高の爽快感。</p>
+        </div>
+      </article>
+      <article class="fav-card reveal" data-d="2">
+        <div class="fav-thumb"><img src="assets/games/limbus.jpg" alt="Limbus Company" loading="lazy" /></div>
+        <div class="fav-body">
+          <span class="fav-tag mono">FAVORITE — 280H+</span>
+          <h3 class="fav-name">Limbus Company</h3>
+          <p class="fav-comment">暗い「都市」の世界観と深い物語。この二年間、僕が唯一泣いた理由。</p>
+        </div>
+      </article>
+      <article class="fav-card reveal" data-d="3">
+        <div class="fav-thumb"><img src="assets/games/sg-elite.jpg" alt="STEINS;GATE ELITE" loading="lazy" /></div>
+        <div class="fav-body">
+          <span class="fav-tag mono">FAVORITE — プラチナ</span>
+          <h3 class="fav-name">STEINS;GATE シリーズ</h3>
+          <p class="fav-comment">どんなルートでも素晴らしい物語。シナリオの面白さは言わずもがな。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="playlog-cta reveal" data-d="2">
+      <a class="btn" href="games.html">ACCESS FULL ARCHIVE<span class="btn-arrow">→</span></a>
     </div>
   </section>
 

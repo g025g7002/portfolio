@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ゲーム戦歴 // PLAYLOG ARCHIVE — 王子揚</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-regular/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-medium/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-semibold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-bold/result.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@4.3.1/misans/misans-heavy/result.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ════════════════ 固定界面边框 ════════════════ -->
+<div class="frame" aria-hidden="true">
+  <i class="corner tl">+</i><i class="corner tr">+</i>
+  <i class="corner bl">+</i><i class="corner br">+</i>
+  <div class="edge left"><span class="vert mono">RESTRICTED AREA — AUTHORIZED PERSONNEL ONLY</span></div>
+  <div class="edge right"><span class="vert mono" id="hud-hex">50 4C 41 59 4C 4F 47</span></div>
+  <div class="frame-bottom mono">
+    <span id="hud-file">FILE NO. WZ-0001-EX // PLAYLOG</span>
+    <span id="hud-sync">DATA SYNC 000%</span>
+  </div>
+</div>
+
+<!-- ════════════════ 顶部栏 ════════════════ -->
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="logo-mark" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true">
+      <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M14 24h7l3-8 3 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 32v6" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span class="brand-text">RHINE LAB<em class="mono">// アーカイブ閲覧端末</em></span>
+  </a>
+  <nav class="nav">
+    <a href="index.html#profile"><b class="mono">01</b>経歴</a>
+    <a href="index.html#projects"><b class="mono">02</b>企画</a>
+    <a href="games.html" class="active"><b class="mono">03</b>戦歴</a>
+    <a href="index.html#contact"><b class="mono">04</b>連絡</a>
+  </nav>
+  <div class="topbar-clock mono"><span id="clock">00:00:00</span><span class="clock-tz">GMT+9</span></div>
+</header>
+
+<main>
+
+  <!-- ════════════════ 副首屏 ════════════════ -->
+  <section class="subhero">
+    <span class="subhero-word" aria-hidden="true">PLAYLOG</span>
+    <div class="subhero-inner">
+      <p class="subhero-tag mono">
+        <span class="tag-chip">EXTENDED FILE</span>
+        <span class="mono-dim">NO. WZ-0001-EX — CLEARANCE LV.3</span>
+      </p>
+      <h1 class="subhero-title">ゲーム戦歴<span class="en">PLAYLOG ARCHIVE</span></h1>
+      <p class="subhero-desc">プレイしたゲームの記録と短評。世界観と物語を軸にしつつ、ローグライク・戦略シミュレーション・アクションまで幅広く。「面白さの解像度」は、プレイの広さと深さから鍛えられると信じている。</p>
+
+      <ul class="stat-strip mono">
+        <li><b>40</b><span>記録タイトル</span></li>
+        <li><b>10,000H+</b><span>累計プレイ時間(概算)</span></li>
+        <li><b>5</b><span>プラチナトロフィー</span></li>
+      </ul>
+
+      <a class="backlink mono" href="index.html">← 人事ファイルに戻る</a>
+    </div>
+  </section>
+
+  <!-- ════════════════ 筛选条 ════════════════ -->
+  <div class="pl-filter mono" id="pl-filter">
+    <span class="pl-filter-label">FILTER //</span>
+    <button class="pl-chip active" data-filter="all">ALL</button>
+    <button class="pl-chip" data-filter="fav">FAVORITE</button>
+    <button class="pl-chip" data-filter="plat">プラチナ</button>
+    <button class="pl-chip" data-filter="clear">クリア</button>
+    <button class="pl-chip" data-filter="live">運営中</button>
+    <span class="pl-count" id="pl-count">40 / 40 ENTRIES</span>
+  </div>
+
+  <!-- ════════════════ 战历本体(按首次游玩年份降序) ════════════════ -->
+  <div class="playlog">
+
+    <!-- ── 2026 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2026<small>YEAR — 2 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/crab.jpg" alt="Everything is Crab" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Everything is Crab</h3>
+            <p class="pl-meta mono">PC · ローグライクゲーム · Odd Dreams Digital</p>
+            <p class="pl-comment">進化の行き着く先は、すべてカニ。インディゲームとして完成度が高くて面白い。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">10H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="live">
+          <div class="pl-thumb noimg"><span class="pl-mono-tile">ア</span></div>
+          <div class="pl-main">
+            <h3 class="pl-title">アークナイツ:エンドフィールド</h3>
+            <p class="pl-meta mono">PC・スマホ · アクションRPG · Hypergryph</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-live">運営中</span>
+            <span class="pl-hours">100H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2025 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2025<small>YEAR — 5 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="live" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/limbus.jpg" alt="Limbus Company" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Limbus Company</h3>
+            <p class="pl-meta mono">PC・スマホ · ターン制ストラテジー · Project Moon</p>
+            <p class="pl-comment">暗い「都市」の世界観と合わせて、深い悲しい物語。そしてその先にも光がある。この二年間、僕が唯一泣いた理由。そして基本的に課金不要。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-live">運営中</span>
+            <span class="pl-hours">280H+<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row fav" data-stat="plat" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/sora-1st.jpg" alt="空の軌跡 the 1st" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">英雄伝説 空の軌跡 the 1st</h3>
+            <p class="pl-meta mono">PC · アクションRPG · Nihon Falcom</p>
+            <p class="pl-comment">JRPGの金字塔である、その巨大な叙事詩の幕開けが、フル3Dで美しく蘇る。日常の描写から壮大な陰謀へと繋がるシナリオの構成力が素晴らしい。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-plat">プラチナ</span>
+            <span class="pl-hours">60H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/balatro.jpg" alt="Balatro" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Balatro</h3>
+            <p class="pl-meta mono">PC · ローグライクゲーム · LocalThunk</p>
+            <p class="pl-comment">ポーカーとローグライクの悪魔的融合。GOTYを争う完成度。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">120H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="unclear">
+          <div class="pl-thumb"><img src="assets/games/justgo.jpg" alt="Just GO" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Just GO</h3>
+            <p class="pl-meta mono">PC · その他のシミュレーション · Studio Amateur</p>
+            <p class="pl-comment">ただの囲碁ゲーム。シミュレーションゲームとして、Simple is Best。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-unclear">未クリア</span>
+            <span class="pl-hours">20H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/astrea.jpg" alt="Astrea: Six-Sided Oracles" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Astrea: Six-Sided Oracles</h3>
+            <p class="pl-meta mono">PC · ローグライクゲーム · Little Leo Games</p>
+            <p class="pl-comment">カードの代わりにダイスを振るローグライク。斬新なシステムと独自のリスク管理が光る。全体的な完成度は高く普通に面白い。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">24H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2024 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2024<small>YEAR — 1 TITLE</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/eldenring.jpg" alt="ELDEN RING" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">ELDEN RING</h3>
+            <p class="pl-meta mono">PC · アクションRPG · FromSoftware</p>
+            <p class="pl-comment">ボス戦、美術、世界観、すべてにおいて神がかっている。これぞ現代ゲームの至高。GOTY。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">170H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2023 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2023<small>YEAR — 2 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/diva.jpg" alt="Project DIVA Mega Mix+" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">初音ミク: Project DIVA Mega Mix+</h3>
+            <p class="pl-meta mono">PC · リズムゲーム · SEGA</p>
+            <p class="pl-comment">ファン向けリズムゲーム。反射神経が大幅に鈍くなったので、プラチナはできなかった。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">40H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/bg3.jpg" alt="Baldur's Gate III" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Baldur's Gate III</h3>
+            <p class="pl-meta mono">PC · シミュレーションRPG · Larian Studios</p>
+            <p class="pl-comment">現代におけるCRPGの奇跡。狂気的な作り込みと底なしの自由度。GOTY。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">200H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2022 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2022<small>YEAR — 1 TITLE</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/p5r.jpg" alt="Persona 5 Royal" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Persona 5 Royal</h3>
+            <p class="pl-meta mono">PC · ターン制ストラテジー · ATLUS</p>
+            <p class="pl-comment">シナリオ、スタイリッシュな演出、BGM、すべてが神がかった傑作。実況で最後まで追ったが、映画を一本見終えたような最高の満足感。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">20H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2021 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2021<small>YEAR — 1 TITLE</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/sen3.jpg" alt="閃の軌跡III" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">英雄伝説 閃の軌跡III</h3>
+            <p class="pl-meta mono">PS4 · シミュレーションRPG · Nihon Falcom</p>
+            <p class="pl-comment">過去作が交わる重厚なシナリオの果てに待つのは、最悪のトラウマ。でもこっちは終わった後すぐに4をやったのでややOKｗ</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">20H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2020 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2020<small>YEAR — 3 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/umineko.jpg" alt="うみねこのなく頃に" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">うみねこのなく頃に</h3>
+            <p class="pl-meta mono">PC · ビジュアルノベル · 07th Expansion</p>
+            <p class="pl-comment">「愛が無ければ視えない」。Best10、むしろBest1にしたいけど、ゲームとしてのゲーム性が低いので、Best圏外のTOPに置く。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">100H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/cyberpunk.jpg" alt="Cyberpunk 2077" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Cyberpunk 2077</h3>
+            <p class="pl-meta mono">PC · アクションRPG · CD PROJEKT RED</p>
+            <p class="pl-comment">バグの地獄を乗り越え、アプデで見事なV字回復。ゲーム業界の宣伝戦略を変える歴史的劇薬、その効果は......</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">400H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/ck3.jpg" alt="Crusader Kings III" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Crusader Kings II/III</h3>
+            <p class="pl-meta mono">PC · 歴史シミュレーションゲーム · Paradox Development Studio</p>
+            <p class="pl-comment">婚姻と陰謀での世界征服も男のロマン......かな?でもDLC商法がエグすぎ。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">100H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2019 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2019<small>YEAR — 8 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="plat" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/steins-gate-0.jpg" alt="Steins;Gate 0" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Steins;Gate 0</h3>
+            <p class="pl-meta mono">PC · ビジュアルノベル · Spike Chunsoft</p>
+            <p class="pl-comment">どんなルートでも素晴らしい物語であります。最高です。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-plat">プラチナ</span>
+            <span class="pl-hours">50H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row fav" data-stat="plat" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/sekiro.jpg" alt="Sekiro: Shadows Die Twice" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Sekiro: Shadows Die Twice</h3>
+            <p class="pl-meta mono">PC · アクションアドベンチャー · FromSoftware</p>
+            <p class="pl-comment">問答無用。刀が斬り合う、最高の爽快感。GOTY。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-plat">プラチナ</span>
+            <span class="pl-hours">170H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="plat">
+          <div class="pl-thumb"><img src="assets/games/sg-elite.jpg" alt="STEINS;GATE ELITE" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">STEINS;GATE ELITE</h3>
+            <p class="pl-meta mono">PC · ビジュアルノベル · Spike Chunsoft</p>
+            <p class="pl-comment">シナリオの面白さは言わずもがな、演出面の進化が素晴らしすぎる。感動しか言えない。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-plat">プラチナ</span>
+            <span class="pl-hours">50H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/unheard.jpg" alt="UNHEARD" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">UNHEARD</h3>
+            <p class="pl-meta mono">PC · その他のパズル · NEXT Studios</p>
+            <p class="pl-comment">声だけで事件を追うシステムと群像劇のシナリオは非常に斬新。しかし、ボリュームが少なく、一度真相を知ると二度と遊べないのが惜しい。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">10H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="live">
+          <div class="pl-thumb"><img src="assets/games/yugioh.jpg" alt="遊戯王" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">遊戯王</h3>
+            <p class="pl-meta mono">PC・スマホ・カード · ターン制ストラテジー · KONAMI</p>
+            <p class="pl-comment">あぁ......しか言えない複雑な気持ち。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-live">運営中</span>
+            <span class="pl-hours">2,000H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/dmc5.jpg" alt="Devil May Cry 5" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Devil May Cry 5</h3>
+            <p class="pl-meta mono">PC · ハックアンドスラッシュ · Capcom</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">15H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/frostpunk.jpg" alt="Frostpunk" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Frostpunk</h3>
+            <p class="pl-meta mono">PC · ミニスケープ · 11 bit studios</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">20H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row fav" data-stat="live" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb noimg"><span class="pl-mono-tile">ア</span></div>
+          <div class="pl-main">
+            <h3 class="pl-title">アークナイツ</h3>
+            <p class="pl-meta mono">スマホ · タワーディフェンス · Hypergryph</p>
+            <p class="pl-comment">絶望に満ちたテラの大地で、理想と現実が交錯する重厚な群像劇。各陣営の信念がぶつかり合うシナリオは圧巻。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-live">運営中</span>
+            <span class="pl-hours">500H+?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2018 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2018<small>YEAR — 4 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="clear" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/taiwu.jpg" alt="The Scroll Of Taiwu" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">The Scroll Of Taiwu</h3>
+            <p class="pl-meta mono">PC · シミュレーションRPG · ConchShip Games</p>
+            <p class="pl-comment">プレイヤーの数だけ全く異なる物語が生まれる武侠サンドボックスの極致。そして開発時間も極致、完成版は今年の6/17。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">420H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/skyrim.jpg" alt="Skyrim" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">The Elder Scrolls V: Skyrim</h3>
+            <p class="pl-meta mono">PC · アクションRPG · Bethesda Game Studios</p>
+            <p class="pl-comment">オープンワールドの伝説。世界最高峰のMOD生態系により、十数年経っても常に最新のゲームとして蘇り続ける。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">260H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/coc.jpg" alt="Call of Cthulhu" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Call of Cthulhu</h3>
+            <p class="pl-meta mono">PC · グラフィックアドベンチャー · Cyanide Studio</p>
+            <p class="pl-comment">クトゥルフ神話の狂気と、じわじわと理性が削られる雰囲気の再現度は見事。ただ、退屈なステルスや粗いゲーム性が足を引っ張っている。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">10H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="unclear">
+          <div class="pl-thumb"><img src="assets/games/beholder.jpg" alt="Beholder" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Beholder</h3>
+            <p class="pl-meta mono">PC · グラフィックアドベンチャー · Warm Lamp Games</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-unclear">未クリア</span>
+            <span class="pl-hours">18H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2017 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2017<small>YEAR — 2 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/ac-syndicate.jpg" alt="Assassin's Creed Syndicate" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Assassin's Creed Syndicate</h3>
+            <p class="pl-meta mono">PC · ステルスゲーム · Ubisoft Quebec</p>
+            <p class="pl-comment">ロンドンの裏社会を制圧する壮大な歴史ロマン。アサクリの一つの完成形。物語以外は当時の頂点。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">50H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/stellaris.jpg" alt="Stellaris" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Stellaris</h3>
+            <p class="pl-meta mono">PC · 4X · Paradox Development Studio</p>
+            <p class="pl-comment">宇宙戦艦での銀河征服は男のロマン!でもDLC商法がエグすぎ。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">300H+?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2016 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2016<small>YEAR — 5 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/darksouls3.jpg" alt="Dark Souls 3" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Dark Souls 3</h3>
+            <p class="pl-meta mono">PC · アクションRPG · FromSoftware</p>
+            <p class="pl-comment">滅亡寸前の世界で、かつての英雄を狩る虚無な旅。理不尽な死を乗り越えた後の、大きな達成感こそ甘美な果実。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">340H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/civ6.jpg" alt="Civilization VI" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Sid Meier's Civilization VI</h3>
+            <p class="pl-meta mono">PC · 4X · Firaxis Games</p>
+            <p class="pl-comment">時間泥棒の最高峰。システム、没入感ともに完璧で「あと1ターン」が止まらない。でもDLC商法がエグすぎ。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">200H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/hoi4.jpg" alt="Hearts of Iron IV" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Hearts of Iron III/IV</h3>
+            <p class="pl-meta mono">PC · 歴史シミュレーションゲーム · Paradox Development Studio</p>
+            <p class="pl-comment">戦車での世界征服も男のロマン!でもDLC商法がエグすぎ。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">500H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/superhot.jpg" alt="SUPERHOT" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">SUPERHOT</h3>
+            <p class="pl-meta mono">PC · アクションパズル · SUPERHOT Team</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">10H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/watchdogs2.jpg" alt="Watch_Dogs 2" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">Watch_Dogs 2</h3>
+            <p class="pl-meta mono">PC · サードパーソン・シューティング · Ubisoft</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">90H<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2015 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2015<small>YEAR — 1 TITLE</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="plat" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/ge2rb.jpg" alt="GOD EATER 2 Rage Burst" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">GOD EATER 2 Rage Burst</h3>
+            <p class="pl-meta mono">PSVita · ハンティングアクション · Shift</p>
+            <p class="pl-comment">ハイスピードな狩り、王道で熱いシナリオ、そして神がかったBGM。最高のアクションRPGであった。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-plat">プラチナ</span>
+            <span class="pl-hours">500H+?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2014 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2014<small>YEAR — 2 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="clear" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb"><img src="assets/games/isaac.jpg" alt="The Binding of Isaac: Rebirth" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">The Binding of Isaac: Rebirth</h3>
+            <p class="pl-meta mono">PC・スマホ · ローグライクゲーム · Nicalis / Edmund McMillen</p>
+            <p class="pl-comment">ローグライク史上のマイルストーン。アイテム間の連動は無限の可能性を生み出す。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア?</span>
+            <span class="pl-hours">500H+?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="unclear">
+          <div class="pl-thumb noimg"><span class="pl-mono-tile">リ</span></div>
+          <div class="pl-main">
+            <h3 class="pl-title">みんなのリズム天国</h3>
+            <p class="pl-meta mono">Wii U · リズムゲーム · Nintendo</p>
+            <p class="pl-comment">友たちのものをちょっとだけやった。でも素敵です。ストーリーなしのゲームであるが、素質が高すぎで今までも印象残っている。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-unclear">未クリア</span>
+            <span class="pl-hours">10H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 2010 ── -->
+    <section class="pl-group">
+      <h2 class="pl-year">2010<small>YEAR — 3 TITLES</small></h2>
+      <div class="pl-rows">
+
+        <article class="pl-row fav" data-stat="clear" data-fav="1">
+          <span class="pl-fav-mark">FAVORITE</span>
+          <div class="pl-thumb noimg"><span class="pl-mono-tile">流</span></div>
+          <div class="pl-main">
+            <h3 class="pl-title">流行り神3 Portable</h3>
+            <p class="pl-meta mono">PSP · ビジュアルノベル · 日本一ソフトウェア</p>
+            <p class="pl-comment">科学とオカルト、二つのルートが交じり合える物語。僕の物語重視観念の原点。〇をつける声が聞き心地いい。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">50H+?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="live">
+          <div class="pl-thumb noimg"><span class="pl-mono-tile">L</span></div>
+          <div class="pl-main">
+            <h3 class="pl-title">League of Legends</h3>
+            <p class="pl-meta mono">PC · MOBA · Riot Games</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-live">運営中</span>
+            <span class="pl-hours">3,000H+<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+        <article class="pl-row" data-stat="clear">
+          <div class="pl-thumb"><img src="assets/games/danganronpa.jpg" alt="ダンガンロンパ" loading="lazy" /></div>
+          <div class="pl-main">
+            <h3 class="pl-title">ダンガンロンパ 1・2・V3</h3>
+            <p class="pl-meta mono">PSP・PSVita・PC · アクションパズル · Spike Chunsoft</p>
+            <p class="pl-comment">絶望と狂気に満ちた、ハイスピード推理アクションの最高峰。キャラの強烈さと、プレイヤーの予想を裏切り続けるシナリオの破壊力は唯一無二。</p>
+          </div>
+          <div class="pl-side">
+            <span class="pl-badge bd-clear">クリア</span>
+            <span class="pl-hours">150H?<small>PLAYTIME</small></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <p class="pl-footnote mono">
+      ※ プレイ時間は自己申告の概算です。「クリア?」はエンディング到達の記憶が曖昧なもの。<br/>
+      ※ ゲーム画像は各 Steam ストアページのカプセル画像を使用。権利は各パブリッシャーに帰属します。<br/>
+      ※ 記録は 2010 年頃から。最古の記憶は PSP の小さな画面と、科学とオカルトの物語。
+    </p>
+
+  </div>
+
+</main>
+
+<footer class="footer mono">
+  <span class="footer-slogan">SOLVE INTELLIGENCE. THINK DIFFERENT.</span>
+  <span>© <span id="year">2025</span> WANG ZIYANG</span>
+  <span class="mono-dim">インターフェースは『アークナイツ』特別映像「ライン生命:アクセス」と RhineLabUI(路北路陳, MIT)へのオマージュです。Hypergryph とは関係ありません</span>
+  <span>TERMINAL SESSION END _</span>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/playlog.js"></script>
+</body>
+</html>

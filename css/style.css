@@ -920,3 +920,12 @@ body.ready .idcard-note { opacity: 1; }
 .works-grid { max-width: 1180px; margin: 34px auto 80px; padding: 0 var(--pad); }
 a.proj-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
 a.proj-card.proj-more:hover .proj-more-label { color: var(--gold-deep); }
+
+/* セクションタイトル右端の SEE MORE リンク */
+.sec-more {
+  margin-left: 14px; font-size: 10px; letter-spacing: .18em; color: var(--gold-deep);
+  text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px;
+  transition: border-color .25s, color .25s; white-space: nowrap;
+}
+.sec-more:hover { border-color: var(--gold-deep); }
+@media (max-width: 640px) { .sec-sign { display: none; } }

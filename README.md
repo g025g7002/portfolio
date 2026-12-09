@@ -35,16 +35,4 @@ portfollo/
 
 或手动 `git add -A; git commit -m "..."; git push`,GitHub Pages 约 1 分钟后更新。
 
-## 隐私提醒
-
-GitHub Pages 完全公开、无访问控制,且公开仓库的 git 历史会永久保留写入过的内容。因此:
-
-- **不要放电话、详细住址**(写到"市"一级即可)、身份证号等敏感信息
-- 联系方式用邮箱即可,企业在招聘流程中会主动交换电话
-- 敏感信息一旦 commit 推送,即使之后删除也会留在历史记录里
-
-## 字体
-
-界面字体为 **MiSans**(小米开源字体,可商用),经 jsdelivr CDN 按字符集分包加载。数据/编号标签用 IBM Plex Mono(Google Fonts)。
-
 游戏封面图来自各 Steam 商店页,权利归各发行商所有。

@@ -933,3 +933,19 @@ a.proj-card.proj-more:hover .proj-more-label { color: var(--gold-deep); }
 /* 和文組版:断行ルール厳格化 + 複合語の分割防止 */
 p, .proj-desc, .pl-comment, .subhero-desc { line-break: strict; text-wrap: pretty; }
 .keep { display: inline-block; }
+
+/* reduced-motion: アニメーション無効環境では全要素を終態(表示状態)に固定。
+   これがないとWindowsの「アニメーション効果OFF」で入場前の透明状態のまま固まる */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal, .hero-name .ch, .idcard, .idcard-note, .hero-sub, .hero-roles,
+  .arrayfield, .marquee-inner, .hero-aside {
+    opacity: 1 !important; transform: none !important; animation: none !important;
+  }
+  #boot-screen { display: none !important; }
+  body.booting { overflow: auto !important; }
+}

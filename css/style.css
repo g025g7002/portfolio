@@ -20,9 +20,9 @@
   --gold-soft:  rgba(214,143,43,.14);
   --green:      #4e7d5b;
   --f-body:  'MiSans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --f-md:    'MiSans Medium', 'MiSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --f-sb:    'MiSans Semibold', 'MiSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --f-hv:    'MiSans Heavy', 'MiSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-md:    'MiSans Medium', 'MiSans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-sb:    'MiSans Semibold', 'MiSans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-hv:    'MiSans Heavy', 'MiSans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --f-mono:  'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
   --pad: clamp(20px, 5vw, 72px);
 }
